@@ -66,29 +66,24 @@ class Dialog(QDialog):
     @pyqtSlot()
     def calculate(self):
         try:
-            a = int(self.lineEditA.text())
-        except ValueError:
-            QMessageBox.critical(self, "Ошибка", "Значение A должно быть целым числом.")
-            return
-        try:
-            b = int(self.lineEditB.text())
-        except ValueError:
-            QMessageBox.critical(self, "Ошибка", "Значение B должно быть целым числом.")
-            return
-        if a <= 0 or b <= 0:
-            QMessageBox.critical(
-                self,
-                "Ошибка",
-                "Значения A и B должны быть натуральными числами (больше нуля).",
-            )
-            return
-        if a > b:
-            QMessageBox.critical(
-                self,
-                "Ошибка",
-                "Верхняя граница B не может быть меньше нижней границы A.",
-            )
-            return
-        self.listWidget.clear()
-        for n in prime_list(a, b):
-            self.listWidget.addItem(str(n))
+            try:
+                a = int(self.lineEditA.text())
+            except ValueError:
+                raise ValueError("Значение A должно быть целым числом.")
+            try:
+                b = int(self.lineEditB.text())
+            except ValueError:
+                raise ValueError("Значение B должно быть целым числом.")
+            if a <= 0 or b <= 0:
+                raise ValueError(
+                    "Значения A и B должны быть натуральными числами (больше нуля)."
+                )
+            if a > b:
+                raise ValueError(
+                    "Верхняя граница B не может быть меньше нижней границы A."
+                )
+            self.listWidget.clear()
+            for n in prime_list(a, b):
+                self.listWidget.addItem(str(n))
+        except Exception as e:
+            QMessageBox.critical(self, "Ошибка", str(e))
