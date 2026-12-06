@@ -74,14 +74,6 @@ class Dialog(QDialog):
                 b = int(self.lineEditB.text())
             except ValueError:
                 raise ValueError("Значение B должно быть целым числом.")
-            if a <= 0 or b <= 0:
-                raise ValueError(
-                    "Значения A и B должны быть натуральными числами (больше нуля)."
-                )
-            if a > b:
-                raise ValueError(
-                    "Верхняя граница B не может быть меньше нижней границы A."
-                )
             self.listWidget.clear()
             for n in prime_list(a, b):
                 self.listWidget.addItem(str(n))
