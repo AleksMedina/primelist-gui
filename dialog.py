@@ -3,7 +3,6 @@ from PyQt5.QtWidgets import QDialog, QMessageBox
 from PyQt5.QtCore import pyqtSlot
 from primelist import prime_list
 
-
 STYLE = """
 QDialog {
     background-color: #f7f8fa;
