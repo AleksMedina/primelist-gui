@@ -69,13 +69,18 @@ class Dialog(QDialog):
             try:
                 a = int(self.lineEditA.text())
             except ValueError:
-                raise ValueError("Значение A должно быть целым числом.")
+                raise ValueError(self.tr("Значение A должно быть целым числом."))
             try:
                 b = int(self.lineEditB.text())
             except ValueError:
-                raise ValueError("Значение B должно быть целым числом.")
+                raise ValueError(self.tr("Значение B должно быть целым числом."))
             self.listWidget.clear()
             for n in prime_list(a, b):
                 self.listWidget.addItem(str(n))
         except Exception as e:
-            QMessageBox.critical(self, "Ошибка", str(e))
+            msg = str(e)
+            if msg == "A и B должны быть положительными":
+                msg = self.tr("A и B должны быть положительными")
+            elif msg == "B должно быть не меньше A":
+                msg = self.tr("B должно быть не меньше A")
+            QMessageBox.critical(self, self.tr("Ошибка"), msg)
